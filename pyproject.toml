@@ -1,12 +1,19 @@
 [project]
 name = "x-video-downloader"
 version = "0.1.0"
-description = "Add your description here"
+description = "Download videos and GIFs from X posts, using yt-dlp"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.11"
 dependencies = [
-    "yt-dlp>=2025.12.8",
+    "yt-dlp[default]>=2026.12.12",
 ]
 
 [project.scripts]
 x-video-downloader = "main:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main"]

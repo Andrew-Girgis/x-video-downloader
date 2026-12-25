@@ -1,31 +1,34 @@
-
 # x-video-downloader
 
-Simple terminal-friendly wrapper around `yt-dlp`.
+Download the videos and GIFs in an X post. A small wrapper around `yt-dlp` for macOS, Linux and Windows.
 
-## Run without installing
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python for you if needed. ffmpeg isn't needed for normal X downloads.
 
-```powershell
-python .\main.py "https://x.com/<user>/status/<id>" -o .\downloads
+## Install
+
+```sh
+uv tool install git+https://github.com/Andrew-Girgis/x-video-downloader
+x-video-downloader "https://x.com/<user>/status/<id>" -o ~/Downloads
 ```
 
-Print metadata as JSON:
+If X downloads stop working, update `yt-dlp`:
 
-```powershell
-python .\main.py "https://x.com/<user>/status/<id>" --json
+```sh
+uv tool upgrade x-video-downloader
 ```
 
-## Install as a command (editable)
+## Run from a clone
 
-```powershell
-pip install -e .
-x-video-downloader "https://x.com/<user>/status/<id>" -o .\downloads
+```sh
+uv run x-video-downloader "https://x.com/<user>/status/<id>"
 ```
 
 ## Options
 
 - `-o/--output-dir`: output folder (default: `./downloads`)
 - `--filename-template`: yt-dlp output template (default: `%(id)s.%(ext)s`)
-- `--format`: yt-dlp format string
+- `--format`: yt-dlp format string. Formats that merge video and audio need ffmpeg.
 - `--quiet`: reduce yt-dlp logging
-- `--json`: print result metadata
+- `--json`: print the result as JSON, with every saved file in `filepaths`
+
+Posts with several videos save one file for each. X serves GIFs as MP4 files. Posts that need a login aren't supported.
