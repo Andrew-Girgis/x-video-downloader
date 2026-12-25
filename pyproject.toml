@@ -3,6 +3,8 @@ name = "x-video-downloader"
 version = "0.1.0"
 description = "Download videos and GIFs from X posts, using yt-dlp"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "yt-dlp[default]>=2026.12.12",
@@ -17,3 +19,6 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
 py-modules = ["main"]
+
+[dependency-groups]
+dev = ["imageio-ffmpeg>=0.6", "pytest>=8"]

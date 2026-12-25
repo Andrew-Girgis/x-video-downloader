@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/ruff-action@v3
+      - run: ruff format --check
+
+  test:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-15-intel is an Intel Mac; macos-latest is Apple Silicon.
+        os: [ubuntu-latest, macos-latest, macos-15-intel, windows-latest]
+        python: ["3.11", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run --locked pytest
+      - name: Install as a command and run it from another folder
+        shell: bash
+        run: |
+          uv tool install .
+          cd "$RUNNER_TEMP"
+          "$(uv tool dir --bin)/x-video-downloader" --help
